@@ -1,0 +1,18 @@
+{
+  "info": {
+    "name": "Library Book Management API",
+    "description": "Requests for the in-memory Express 5 Library API.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [{ "key": "baseUrl", "value": "http://localhost:3000" }, { "key": "bookId", "value": "" }],
+  "item": [
+    { "name": "Get all books", "request": { "method": "GET", "url": "{{baseUrl}}/api/books" } },
+    { "name": "Create book", "event": [{ "listen": "test", "script": { "exec": ["pm.test('Created', () => pm.response.to.have.status(201));", "pm.collectionVariables.set('bookId', pm.response.json().data.id);"] } }], "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\n  \"title\": \"The Hobbit\",\n  \"author\": \"J.R.R. Tolkien\",\n  \"genre\": \"Fantasy\",\n  \"available\": true\n}" }, "url": "{{baseUrl}}/api/books" } },
+    { "name": "Get book by ID", "request": { "method": "GET", "url": "{{baseUrl}}/api/books/{{bookId}}" } },
+    { "name": "Update book", "request": { "method": "PATCH", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\n  \"available\": false\n}" }, "url": "{{baseUrl}}/api/books/{{bookId}}" } },
+    { "name": "Delete book", "request": { "method": "DELETE", "url": "{{baseUrl}}/api/books/{{bookId}}" } },
+    { "name": "Error - invalid create body", "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\n  \"title\": \"\",\n  \"available\": \"yes\"\n}" }, "url": "{{baseUrl}}/api/books" } },
+    { "name": "Error - missing book", "request": { "method": "GET", "url": "{{baseUrl}}/api/books/does-not-exist" } },
+    { "name": "Error - empty update", "request": { "method": "PATCH", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{}" }, "url": "{{baseUrl}}/api/books/{{bookId}}" } }
+  ]
+}
